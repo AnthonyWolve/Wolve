@@ -13,7 +13,7 @@ The portfolio of Anthony Wolve Eigbe. Chief Creative Officer, Lagos.
 | Stage | `/stage/` | TEDxEnugu, juries, panels and workshops |
 | Story | `/story/` | Bio, career, recognition, brands |
 | Let's talk | `/contact/` | Email and socials |
-| CIG version | `/cig/` | The November 2026 interview site, kept as it was. Old `?for=cig` links still land here |
+| CIG version | `/cig/` | Retired December 2026. Now only sends old links to the home page |
 
 ## Where things live
 
