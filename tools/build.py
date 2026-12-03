@@ -466,7 +466,7 @@ def home():
     <div><b>15+</b><span>years building brands</span></div>
     <div><b>80+</b><span>brands, local and global</span></div>
     <div><b>96M</b><span>impressions for DStv AFCON Banter</span></div>
-    <div><b>30M+</b><span>views for TECNO Spark 50 Pro</span></div>
+    <div><b>238M+</b><span>views for TECNO Camon Slim</span></div>
   </div>
 </section>
 <section class="wrap band" style="padding-top:0">
