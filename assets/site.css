@@ -420,7 +420,10 @@ dialog .x{color:#C9C5BC}dialog .x:hover{color:#fff}dialog .q{color:#9A9DA5}
 .reels figure.on .snd{opacity:0}
 .reels figcaption{font-size:14px;color:var(--ash);margin-top:10px}
 @media(max-width:900px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.stills{gap:6px}}
-.vis.ed{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.vis.ed button{margin:0}
-.vis.ed button:last-child{grid-column:1/-1}
-@media(max-width:900px){.vis.ed{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.vis.ed{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vis.ed button{margin:0;position:relative;aspect-ratio:2/3;overflow:hidden}
+.vis.ed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vis.ed button:last-child{grid-column:span 2;aspect-ratio:auto}
+.vis.ed button:last-child img{object-position:62% 50%}
+.tri video{display:block;width:100%;aspect-ratio:1824/1066;object-fit:cover;background:var(--panel)}
+@media(max-width:900px){.vis.ed{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vis.ed button:first-child{grid-column:span 2;aspect-ratio:4/5}.vis.ed button:last-child{grid-column:span 2;aspect-ratio:3/2}}

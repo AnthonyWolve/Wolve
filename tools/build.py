@@ -66,11 +66,11 @@ CASES = [
   year='2026', role='Chief Creative Officer', market='Nigeria',
   line='A phone this slim belongs on the runway. So we launched it in fashion season.',
   cover=('img', 'assets/tsti/cover.jpg', None),
-  hero=('stills', [('assets/tsti/photos/19653.jpg', 'Camon Slim held edge on across her eyes'), ('assets/tsti/photos/18658.jpg', 'Camon Slim covering half her face'), ('assets/tsti/photos/20210.jpg', 'Camon Slim in Van Gogh Blue against red leather')]),
+  hero=('loop', 'assets/tsti/hero', 'Three Camon Slim moments from the campaign films: Fit Check, Vintage and Fashion Transition'),
   story=[('The idea', '<p class="big">Launch a slim phone the way fashion launches a collection.</p><p>The Camon Slim is about form. So it went where Lagos goes to be seen. The launch was timed to the city’s fashion and art season, ARTX and Lagos Fashion Week, and built with the people who set the looks.</p>'),
          ('The system', '<ol class="steps"><li><span><b>The invite.</b> Teasers and an unboxed invitation, styled like a fashion week drop.</span></li><li><span><b>The creators.</b> Over 200 fashion creators wore it into their own looks. Fit checks, OOTDs, gallery edits.</span></li><li><span><b>The editorial.</b> A studio shoot by Alian Studios, with the phone styled as an accessory, not a gadget.</span></li><li><span><b>The sell.</b> Pre-order and purchase moments told as social stories. The queue, the unboxing, the instant transfer.</span></li></ol>')],
   nums=[('200+', 'fashion creators'), ('2', 'seasons in one launch: ARTX and Lagos Fashion Week')],
-  gallery=('editorial', ['assets/tsti/photos/' + k + '.jpg' for k in ('18442', '19130', '17379', '17778', '19518')], 'The editorial'),
+  gallery=('editorial', ['assets/tsti/photos/' + k + '.jpg' for k in ('19653', '18658', '20210', '18442', '19130', '17379', '17778', '19518')], 'The editorial'),
   credit='Photography by Alian Studios.',
   reels=[('The invite', [('event-announcement', 'Event Announcement'), ('fashion-teaser', 'Fashion Teaser'), ('fashion-transition', 'Fashion Transition'), ('unboxed-invite', 'Unboxed Invite')]),
          ('The creators', [('fit-check', 'Fit Check'), ('the-glove', 'The Glove'), ('ootd', 'OOTD'), ('cloth-rack', 'Cloth Rack'), ('gallery-edit', 'Gallery Edit'), ('the-show-off', 'The Show Off'),
@@ -532,6 +532,8 @@ def case(c, i):
         hero = f'<div class="wrap hero-media"><div class="film"><video src="{vsrc}" poster="{poster}" controls playsinline preload="none"></video></div></div>'
     elif h[0] == 'img':
         hero = f'<div class="wrap hero-media"><div class="film">{img(h[1], R, h[2], lazy=False)}</div></div>'
+    elif h[0] == 'loop':
+        hero = f'<div class="wrap hero-media"><div class="tri"><video src="{R}{h[1]}.mp4" poster="{R}{h[1]}.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-label="{esc(h[2])}"></video></div></div>'
     elif h[0] == 'stills':
         hero = '<div class="wrap hero-media"><div class="stills">' + ''.join(f'<figure>{img(s, R, alt, lazy=False)}</figure>' for s, alt in h[1]) + '</div></div>'
     else:
@@ -555,8 +557,9 @@ def case(c, i):
             inner = visuals([f'assets/dulux-{k}.jpg' for k, n in items], c['title'].rstrip('.'), R)
         cr = f'<p class="q small" style="margin-top:6px">{c["credit"]}</p>' if c.get('credit') else ''
         gal = f'<section class="wrap blk"><h2>{label}</h2>{inner}{cr}</section>'
+    reels = ''
     for grp, items in c.get('reels', []):
-        gal += (f'<section class="wrap blk"><h2>{grp}</h2><div class="reels">' + ''.join(
+        reels += (f'<section class="wrap blk"><h2>{grp}</h2><div class="reels">' + ''.join(
             f'<figure><video src="{R}assets/tsti/{k}.mp4" poster="{R}assets/tsti/{k}.jpg" muted loop playsinline preload="none" data-auto data-snd aria-label="{esc(t)}. Tap for sound"></video>'
             f'<span class="snd" aria-hidden="true">Tap for sound</span><figcaption>{t}</figcaption></figure>' for k, t in items) + '</div></section>')
     links = ''
@@ -574,6 +577,7 @@ def case(c, i):
 </section>
 {hero}
 <section class="wrap body"><div class="story">{story}</div>{nums}</section>{films}
+{reels if c.get('reels') else ''}
 {gal}
 {links}
 <a class="next" href="{R}work/{n["slug"]}/"><div class="wrap"><span>Next case</span><b>{n["title"]}</b></div></a>'''
