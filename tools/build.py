@@ -271,6 +271,8 @@ CASES = [
 BY = {c['slug']: c for c in CASES}
 CAMPAIGNS = ['soot-life-expectancy', 'dulux-spruce', 'escape-2020', 'camon-50', 'lyrics-of-innocence', 'spark-50-pro', 'too-slim-to-ignore', 'burning-billboard',
              'pepsi-naija-all-the-way', 'one-language', 'glo-teacher', 'h2oh-water-is-gonna-be-jealous', 'voices-in-my-air', 'big-brother-titans', 'biggieverse', 'afcon-banter']
+# home page, Selected work: six tiles, in this order
+HOME_WORK = ['soot-life-expectancy', 'dulux-spruce', 'escape-2020', 'camon-50', 'lyrics-of-innocence', 'too-slim-to-ignore']
 EXPERIENCES = ['power-your-moment', 'coke-island', 'heineken-lfdw', 'star-mega-jamz']
 BSIDES = ['door-openers', 'the-xperiment', 'soot-city', 'awon-boyz', 'for-the-next-ones']
 CASES = [BY[k] for k in CAMPAIGNS + EXPERIENCES + BSIDES]
@@ -441,7 +443,7 @@ def home():
         st = f' style="--op:{op}"' if op else ''
         slides += f'<div class="slide{" on" if k == 0 else ""}"{st} data-href="{href}" data-client="{esc(cl)}" data-title="{esc(ti)}">{img(src, R, "", fb, lazy=k > 0)}</div>'
     dots = ''.join(f'<button aria-label="Show slide {k + 1}" aria-current="{str(k == 0).lower()}">{k + 1}</button>' for k in range(len(REEL)))
-    sel = CAMPAIGNS[:6]
+    sel = HOME_WORK
     rows = ''.join(row(BY[s], R) for s in sel)
     strip = ''
     for c in PRINT[:10]:
