@@ -66,7 +66,7 @@ CASES = [
   year='2026', role='Chief Creative Officer', market='Nigeria',
   line='A phone this slim belongs on the runway. So we launched it in fashion season.',
   cover=('img', 'assets/tsti/cover.jpg', None),
-  hero=('loop', 'assets/tsti/hero', 'Three Camon Slim moments from the campaign films: Fit Check, Vintage and Fashion Transition'),
+  hero=('loop', 'assets/tsti/hero', 'Three Camon Slim moments from the campaign films: The Glove, Vintage and Gallery Edit'),
   story=[('The idea', '<p class="big">Launch a slim phone the way fashion launches a collection.</p><p>The Camon Slim is about form. So it went where Lagos goes to be seen. The launch was timed to the city’s fashion and art season, ARTX and Lagos Fashion Week, and built with the people who set the looks.</p>'),
          ('The system', '<ol class="steps"><li><span><b>The invite.</b> Teasers and an unboxed invitation, styled like a fashion week drop.</span></li><li><span><b>The creators.</b> Over 200 fashion creators wore it into their own looks. Fit checks, OOTDs, gallery edits.</span></li><li><span><b>The editorial.</b> A studio shoot by Alian Studios, with the phone styled as an accessory, not a gadget.</span></li><li><span><b>The sell.</b> Pre-order and purchase moments told as social stories. The queue, the unboxing, the instant transfer.</span></li></ol>')],
   nums=[('200+', 'fashion creators'), ('2', 'seasons in one launch: ARTX and Lagos Fashion Week')],
