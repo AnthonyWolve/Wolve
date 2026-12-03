@@ -3,7 +3,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const play = v => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+const play = v => { v.muted = true; if (v.parentNode) v.parentNode.classList.remove('on'); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
 
 // header
 const top = $('.top');
@@ -110,4 +110,10 @@ if (wall) {
 // autoplay loops that are meant to run, only while visible
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()), { threshold: .2 }) : null;
 $$('video[data-auto]').forEach(v => { if (reduce) return; io ? io.observe(v) : play(v); });
+// social films: tap one for sound, the rest go quiet
+$$('video[data-snd]').forEach(v => v.addEventListener('click', () => {
+  const on = v.muted;
+  $$('video[data-snd]').forEach(o => { o.muted = true; o.parentNode.classList.remove('on'); });
+  if (on) { v.muted = false; v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); v.parentNode.classList.add('on'); }
+}));
 }

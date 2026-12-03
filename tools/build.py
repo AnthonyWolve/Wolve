@@ -62,6 +62,23 @@ CASES = [
   nums=[('500+', 'applications in 4 days'), ('~300K', 'organic views in 2 days, on one unsolicited post'), ('30M+', 'views across every platform')],
   links=[('Winners announced', 'https://www.tiktok.com/@tecnomobileng/photo/7677626447103577351', 'TikTok')]),
 
+ dict(slug='too-slim-to-ignore', kind='campaign', client='TECNO', product='Camon Slim launch', title='Too Slim To Ignore.',
+  year='2026', role='Chief Creative Officer', market='Nigeria',
+  line='A phone this slim belongs on the runway. So we launched it in fashion season.',
+  cover=('img', 'assets/tsti/cover.jpg', None),
+  hero=('stills', [('assets/tsti/photos/19653.jpg', 'Camon Slim held edge on across her eyes'), ('assets/tsti/photos/18658.jpg', 'Camon Slim covering half her face'), ('assets/tsti/photos/20210.jpg', 'Camon Slim in Van Gogh Blue against red leather')]),
+  story=[('The idea', '<p class="big">Launch a slim phone the way fashion launches a collection.</p><p>The Camon Slim is about form. So it went where Lagos goes to be seen. The launch was timed to the city’s fashion and art season, ARTX and Lagos Fashion Week, and built with the people who set the looks.</p>'),
+         ('The system', '<ol class="steps"><li><span><b>The invite.</b> Teasers and an unboxed invitation, styled like a fashion week drop.</span></li><li><span><b>The creators.</b> Over 200 fashion creators wore it into their own looks. Fit checks, OOTDs, gallery edits.</span></li><li><span><b>The editorial.</b> A studio shoot by Alian Studios, with the phone styled as an accessory, not a gadget.</span></li><li><span><b>The sell.</b> Pre-order and purchase moments told as social stories. The queue, the unboxing, the instant transfer.</span></li></ol>')],
+  nums=[('200+', 'fashion creators'), ('2', 'seasons in one launch: ARTX and Lagos Fashion Week')],
+  gallery=('editorial', ['assets/tsti/photos/' + k + '.jpg' for k in ('18442', '19130', '17379', '17778', '19518')], 'The editorial'),
+  credit='Photography by Alian Studios.',
+  reels=[('The invite', [('event-announcement', 'Event Announcement'), ('fashion-teaser', 'Fashion Teaser'), ('fashion-transition', 'Fashion Transition'), ('unboxed-invite', 'Unboxed Invite')]),
+         ('The creators', [('fit-check', 'Fit Check'), ('the-glove', 'The Glove'), ('ootd', 'OOTD'), ('cloth-rack', 'Cloth Rack'), ('gallery-edit', 'Gallery Edit'), ('the-show-off', 'The Show Off'),
+                           ('vintage', 'Vintage'), ('bonjour', 'Bonjour'), ('traffic-light', 'Traffic Light'), ('crates', 'Crates'), ('transitions', 'Transitions'), ('gentlemen', 'Gentlemen'),
+                           ('the-show-off-2', 'The Show Off, Part Two'), ('matcha-and-friends', 'Matcha and Friends')]),
+         ('The sell', [('the-queue', 'The Queue'), ('sitting-pre-order', 'Sitting Pre-order'), ('shopping-bags', 'Shopping Bags'), ('instant-transfer', 'Instant Transfer'), ('we-cousins', 'We Cousins'), ('landing-in-cape-town', 'Landing in Cape Town')])],
+  links=[]),
+
  dict(slug='lyrics-of-innocence', kind='campaign', client='Nirvana Water', product='Children’s Day campaign', title='Lyrics of Innocence.',
   year='2023', role='Creative Director, X3M Ideas', market='Nigeria',
   line='Kids heard the hits. They missed the dirty bits. That was the point.',
@@ -250,7 +267,7 @@ CASES = [
   links=[('Instagram @anthonywolve', 'https://www.instagram.com/anthonywolve/', 'Instagram'), ('TikTok @anthonywolve', 'https://www.tiktok.com/@anthonywolve', 'TikTok'), ('LinkedIn', 'https://www.linkedin.com/in/anthony-eigbe-72030a33', 'LinkedIn')])
 ]
 BY = {c['slug']: c for c in CASES}
-CAMPAIGNS = ['soot-life-expectancy', 'dulux-spruce', 'escape-2020', 'camon-50', 'lyrics-of-innocence', 'spark-50-pro', 'burning-billboard',
+CAMPAIGNS = ['soot-life-expectancy', 'dulux-spruce', 'escape-2020', 'camon-50', 'lyrics-of-innocence', 'spark-50-pro', 'too-slim-to-ignore', 'burning-billboard',
              'pepsi-naija-all-the-way', 'one-language', 'glo-teacher', 'h2oh-water-is-gonna-be-jealous', 'voices-in-my-air', 'big-brother-titans', 'biggieverse', 'afcon-banter']
 EXPERIENCES = ['power-your-moment', 'coke-island', 'heineken-lfdw', 'star-mega-jamz']
 BSIDES = ['door-openers', 'the-xperiment', 'soot-city', 'awon-boyz', 'for-the-next-ones']
@@ -515,6 +532,8 @@ def case(c, i):
         hero = f'<div class="wrap hero-media"><div class="film"><video src="{vsrc}" poster="{poster}" controls playsinline preload="none"></video></div></div>'
     elif h[0] == 'img':
         hero = f'<div class="wrap hero-media"><div class="film">{img(h[1], R, h[2], lazy=False)}</div></div>'
+    elif h[0] == 'stills':
+        hero = '<div class="wrap hero-media"><div class="stills">' + ''.join(f'<figure>{img(s, R, alt, lazy=False)}</figure>' for s, alt in h[1]) + '</div></div>'
     else:
         hero = '<div class="wrap hero-media"><div class="tiks">' + ''.join(f'<figure><div class="tk"><iframe src="https://www.tiktok.com/player/v1/{t}?description=0&music_info=0&rel=0" title="TikTok video, {esc(cap)}" allow="fullscreen" loading="lazy"></iframe></div><figcaption>{cap}</figcaption></figure>' for t, cap in h[1]) + '</div></div>'
     story = ''.join(f'<section><h2>{t}</h2>{b}</section>' for t, b in c['story'])
@@ -530,10 +549,16 @@ def case(c, i):
             inner = visuals(['AOTW:' + i for i in items], c['title'].rstrip('.'), R)
         elif kind == 'local':
             inner = visuals(items, c['title'].rstrip('.'), R)
+        elif kind == 'editorial':  # portraits in a row, last frame (landscape) full width
+            inner = visuals(items, c['title'].rstrip('.'), R).replace('<div class="vis">', '<div class="vis ed">', 1)
         else:
             inner = visuals([f'assets/dulux-{k}.jpg' for k, n in items], c['title'].rstrip('.'), R)
         cr = f'<p class="q small" style="margin-top:6px">{c["credit"]}</p>' if c.get('credit') else ''
         gal = f'<section class="wrap blk"><h2>{label}</h2>{inner}{cr}</section>'
+    for grp, items in c.get('reels', []):
+        gal += (f'<section class="wrap blk"><h2>{grp}</h2><div class="reels">' + ''.join(
+            f'<figure><video src="{R}assets/tsti/{k}.mp4" poster="{R}assets/tsti/{k}.jpg" muted loop playsinline preload="none" data-auto data-snd aria-label="{esc(t)}. Tap for sound"></video>'
+            f'<span class="snd" aria-hidden="true">Tap for sound</span><figcaption>{t}</figcaption></figure>' for k, t in items) + '</div></section>')
     links = ''
     if c.get('links'):
         links = '<section class="wrap blk"><h2>See more</h2><div class="links">' + ''.join(f'<a href="{u}" target="_blank" rel="noopener"><span>{t}</span><small>{s} ↗</small></a>' for t, u, s in c['links']) + '</div></section>'
@@ -673,7 +698,7 @@ def cv():
 <section class="wrap cvpage">
  <article class="sheet" aria-label="Curriculum vitae">
   <header class="cvh"><h1>Anthony “Wolve” Eigbe</h1><p>Chief Creative Officer. Lagos, Nigeria.</p>
-   <p class="cvc"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{R}">anthonywolve.github.io/Wolve</a><a href="{SOCIAL[2][1]}" target="_blank" rel="noopener">LinkedIn</a></p></header>
+   <p class="cvc"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="https://anthonywolve.com">anthonywolve.com</a><a href="{SOCIAL[2][1]}" target="_blank" rel="noopener">LinkedIn</a></p></header>
   <section><h2>Profile</h2><p class="lede">Creative leader with 15+ years building African brands across advertising, experiential, digital and brand development. The first Creative Director in Nigeria and West Africa to win a Cannes Lion, and twice named Creative Director of the Year. I lead teams, agencies and in-house studios to work that is seen, experienced and remembered, and that moves product.</p></section>
   <section><h2>Highlights</h2><div class="cvhl">{hl}</div></section>
   <section><h2>Experience</h2><ol class="cvroles">{roles}</ol></section>
