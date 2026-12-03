@@ -291,7 +291,7 @@ STAGES = [('Cannes Lions', 'Shortlist jury, Outdoor Lions', '2026'), ('TEDxEnugu
           ('Agencies across Lagos', 'Talks on craft and creative leadership', ''),
           ('Online', 'Teaching marketing and creativity to close to 30K followers', 'Ongoing')]
 
-CAREER = [('2025 to now', 'TECNO Mobile', 'Chief Creative Officer, West Africa', 'Leading creative for a global parent brand across the region. Camon 50, Spark 50 Pro and AFCON.'),
+CAREER = [('2025 to now', 'TECNO Mobile', 'Chief Creative Officer, West Africa', 'Leading creative for a global parent brand across the region. Camon 50, Spark 50 Pro, Camon Slim and AFCON.'),
           ('2024 to 2025', 'UACN', 'VP Creative and Communications', 'One creative engine for Dulux, Sandtex, Gala, Debonairs, Mr Bigg’s and UPDC. Built an in-house studio and brought AI and CGI into production.'),
           ('2019 to 2024', 'X3M Ideas', 'Deputy Creative Director, then Creative Director', 'Soot Life Expectancy and AFCON Banter. Part of the leadership behind Agency of the Year wins at Pitcher, Luum and LAIF.'),
           ('2017 to 2019', 'Insight Communications', 'Group Head, Copy', 'Pepsi, Naija All The Way.'),
@@ -683,6 +683,7 @@ CV_ROLES = [
   ['Leading creative direction across West African markets for a global parent brand.',
    'Camon 50, Zoom In. Level Up. Built Nigeria’s first branded social show. 800 phones a day from week one, 30,000 sold in 90 days.',
    'Spark 50 Pro, Power for Days. A research-led launch that hired people without reliable power as Chief Power Ambassadors. 500+ applicants in 4 days, 30M+ views on a mid-range budget.',
+   'Camon Slim, Too Slim To Ignore. Launched a phone as fashion, not features. 238M+ video views from 2,377 posts and 200+ creators, with search interest peaking a day after launch.',
    'AFCON, Power Your Moment. Co-built the continental idea with the global team and led Nigeria: TV, stadium branding, a gala, creators from across Africa and three mini stadiums.']),
  ('VP, Creative and Communications', 'UACN Plc', 'August 2024 to June 2025. Team of 6.',
   ['One creative engine for the group’s operating companies: Dulux, Sandtex, Gala, Debonairs, Mr Bigg’s, UPDC and more.',
